@@ -1,0 +1,18 @@
+# Environment & local overrides
+.env
+.env.local
+config/local.php
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs & temporary files
+*.log
+logs/
+tmp/
+cache/
