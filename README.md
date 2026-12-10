@@ -1,81 +1,192 @@
-# Aurélia Fine Jewelry — Luxury PHP & MySQL E-Commerce Platform
+<div align="center">
 
-A complete, production-grade luxury fine jewelry e-commerce storefront and atelier management suite built with **pure PHP 8+**, **MySQL (PDO)**, **HTML5**, **CSS3**, and **Vanilla JavaScript** — zero frameworks, zero external package managers required.
+# Aurélia Fine Jewelry
+
+**A Luxury Fine Jewelry E-commerce Platform & Atelier Admin Suite in PHP 8+ and MySQL**
+
+[![PHP](https://img.shields.io/badge/PHP-8.1%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net/)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com/)
+[![PDO](https://img.shields.io/badge/Database-Strict%20PDO-B8964E?style=for-the-badge)](https://www.php.net/manual/en/book.pdo.php)
+[![Theme](https://img.shields.io/badge/Theme-Ivory%20Light%20%26%20Onyx%20Dark-1C1917?style=for-the-badge)](#light--dark-mode-showcase)
+[![Icons](https://img.shields.io/badge/Icons-Google%20Material%20Symbols-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://fonts.google.com/icons)
+
+*Haute joaillerie storefront featuring precious metal & gemstone filtering, interactive ring/bracelet sizing, complimentary hand engraving, wishlist curation, insured transactional checkout, bespoke consultations, and a dedicated Atelier Admin Suite.*
+
+[Features](#-key-features) • [Screenshots](#-interface-showcase) • [Architecture](#-project-structure) • [Security](#-security-architecture) • [Database](#-database-schema) • [Setup](#-local-setup-guide)
+
+</div>
 
 ---
 
-## Brand & Aesthetic Vision
+## Overview
 
-**Aurélia Fine Jewelry** embodies editorial high-jewelry craftsmanship across five signature collections: *Bridal & Engagement*, *Rings*, *Necklaces*, *Earrings*, and *Bracelets*.
+**Aurélia Fine Jewelry** is a full-stack luxury e-commerce application engineered with **pure PHP 8+**, **MySQL (PDO)**, **HTML5**, **CSS3**, and **Vanilla JavaScript**.
 
-- **Dual Luxury Theme System**: Seamless Light Mode (*Warm Ivory, Champagne & Obsidian*) and Dark Mode (*Deep Charcoal, Onyx & Burnished Gold*) persisted in `localStorage` with zero flash of unstyled content (FOUC).
-- **Editorial Typography & Iconography**: `Cormorant Garamond` serif display headings paired with `DM Sans` body typography and **Google Material Symbols Outlined** icons throughout.
+Crafted with a refined editorial aesthetic (`Cormorant Garamond` display serif + `DM Sans` UI + Google Material Symbols), the platform delivers a dual-theme experience — **Warm Ivory / Champagne / Obsidian** in Light Mode and **Deep Onyx / Charcoal / Burnished Gold** in Dark Mode — paired with real jewelry-store workflows from faceted vault discovery to insured armored-courier checkout and atelier administration.
 
 ---
 
-## Core Features
+## Interface Showcase
 
-### Storefront Experience
-- **Editorial Homepage (`index.php`)**: Full-bleed luxury hero, curated collections showcase, featured pieces with metal/karat badges and one-click wishlist toggle, craftsmanship & authenticity pillars, and bespoke consultation CTA.
-- **Advanced Fine Jewelry Catalog (`collections.php`)**: Multi-facet filtering by **Collection**, **Metal Type** (`18K Yellow Gold`, `18K Rose Gold`, `Platinum`, `Sterling Silver`), **Gemstone** (`Diamond`, `Emerald`, `Sapphire`, `Pearl`, `Ruby`), **Price Range**, **Keyword Search**, sorting, and clean pagination.
-- **High-Jewelry Product Detail (`jewelry.php`)**: Full specifications table (SKU, Metal, Karat, Gemstone, Carat Weight, Gram Weight), interactive **Ring / Bracelet Size Selector**, complimentary signature gift box toggle, custom **Engraving Note** field, expandable Care & Certification accordion, AJAX Add to Bag & Wishlist, and curated related pieces.
-- **Wishlist (`wishlist.php`)**: Authenticated client wishlist with instant AJAX heart toggles and one-click "Move to Bag".
-- **Shopping Bag (`bag.php`)**: Persistent database-backed bag (supports both guest sessions and logged-in clients with automatic merge on login), displays selected size, gift box, and engraving details, quantity controls, and complimentary insured courier calculation (free over \$2,500).
-- **Insured Checkout (`checkout.php` & `order_confirmation.php`)**: Insured delivery address form, personal gift message, payment selection (Credit/Debit Card, Bank Wire Transfer, Private Client Account), atomic PDO transaction order creation, real-time stock verification & deduction, and printable luxury order receipt.
-- **Bespoke Atelier Inquiries (`bespoke.php`)**: Custom jewelry and bridal consultation request form saved directly to `custom_inquiries`.
-- **Client Account (`account.php`, `login.php`, `register.php`)**: Profile updates, complete order history with live crafting/shipping status badges, and saved wishlist shortcut.
+### Light & Dark Mode Showcase
 
-### Atelier Admin Control Panel (`admin/`)
-- **Executive Dashboard (`admin/index.php`)**: Total revenue, order count, catalog size, pending bespoke inquiries, low-stock alerts, and recent orders table.
-- **Inventory Management (`admin/inventory.php` & `admin/item_form.php`)**: Full CRUD for jewelry pieces including metal, karat, gemstone, carat weight, gram weight, SKU, price, stock, featured/bestseller flags, care instructions, and imagery.
-- **Order Fulfillment (`admin/orders.php`)**: Inspect order line items (including sizes & engraving notes) and advance status through `pending` → `crafting` → `insured_shipping` → `delivered` / `cancelled`.
-- **Bespoke Inquiries (`admin/inquiries.php`)**: Review client consultation requests and update status (`new`, `reviewed`, `scheduled`, `completed`).
+| Luxury Storefront — Warm Ivory Light Mode | Luxury Storefront — Deep Onyx Dark Mode |
+| :---: | :---: |
+| ![Aurélia Storefront Light Mode](docs/screenshots/01-storefront-home-light.png) | ![Aurélia Storefront Dark Mode](docs/screenshots/02-storefront-home-dark.png) |
+
+### Collections & Faceted Vault Filter (`collections.php`)
+*Filter fine jewelry creations by collection, precious metal (`18K Yellow Gold`, `18K Rose Gold`, `950 Platinum`, `Sterling Silver`), gemstone (`Diamond`, `Emerald`, `Sapphire`, `Pearl`, `Ruby`), keyword/SKU, price range, and sort order.*
+
+![Aurélia Collections Filter](docs/screenshots/03-collections-filter.png)
+
+### Fine Jewelry Configurator & Specifications (`jewelry.php`)
+*Interactive ring/bracelet/necklace size selector, complimentary hand-engraving input, signature ivory velvet presentation box toggle, vault stock badge, AJAX add-to-bag & wishlist, and care accordion.*
+
+![Aurélia Jewelry Product Detail](docs/screenshots/04-jewelry-detail.png)
+
+### Shopping Bag & Insured Delivery (`bag.php`)
+*Displays selected size, SKU, engraving note, and presentation coffret with live quantity steppers and automatic complimentary armored insured courier qualification.*
+
+![Aurélia Shopping Bag](docs/screenshots/05-shopping-bag.png)
+
+### Atelier Admin Suite — Executive Overview (`admin/index.php`)
+*Dark-mode ready administration dashboard featuring total revenue, orders placed, vault creations, active bespoke inquiries, recent client orders, and low-inventory vault alerts.*
+
+![Aurélia Atelier Admin Dashboard](docs/screenshots/06-admin-atelier-dashboard.png)
+
+---
+
+## Key Features
+
+### Luxury Storefront
+- **Editorial Homepage (`index.php`)** — Full-bleed luxury hero, curated collection chapters, featured creations grid with karat/icon badges, instant AJAX wishlist heart buttons, and savoir-faire provenance showcase.
+- **Faceted Collection Discovery (`collections.php`)** — Filter by Collection, Precious Metal, Gemstone, Price Range, and Keyword/SKU with sorting and pagination.
+- **Jewelry Configurator (`jewelry.php`)** — Detailed metal, karat, gemstone, and gram-weight specifications, interactive size selector, optional hand engraving (up to 24 characters), complimentary gift box option, and care instructions.
+- **Wishlist & Shopping Bag (`wishlist.php`, `bag.php`)** — Persistent favorites with one-click move-to-bag, guest-to-account bag merging on login, live quantity updates, and complimentary insured courier threshold tracking.
+- **Transactional Checkout (`checkout.php`, `order_confirmation.php`)** — Atomic MySQL transaction with stock verification and deduction, gift message support, and a printable luxury order dossier receipt.
+- **Bespoke Atelier Consultations (`bespoke.php`)** — Private bridal and custom jewelry consultation request form stored directly in `custom_inquiries`.
+- **Client Account Portal (`account.php`)** — Profile editor, order tracking history, bespoke inquiry status, and wishlist shortcut.
+
+### Atelier Admin Suite (`admin/`)
+- **Executive Overview (`admin/index.php`)** — Revenue, order volume, vault count, open bespoke inquiries, recent orders, and low-stock vault alerts.
+- **Jewelry Vault Inventory (`admin/inventory.php`, `admin/item_form.php`)** — Full CRUD for jewelry pieces including SKU, collection, metal type, karat, gemstone, gram weight, stock, pricing, and featured/bestseller flags.
+- **Order Fulfillment (`admin/orders.php`)** — Filter and update luxury order statuses (`Pending`, `In Crafting`, `Insured Shipping`, `Delivered`, `Cancelled`) with full line-item, size, and engraving inspection.
+- **Bespoke Inquiry Manager (`admin/inquiries.php`)** — Review client design briefs and update consultation statuses (`New`, `Reviewed`, `Scheduled`, `Completed`).
 
 ---
 
 ## Security Architecture
 
-- **SQL Injection Prevention**: 100% PDO prepared statements with emulated prepares disabled (`PDO::ATTR_EMULATE_PREPARES => false`).
-- **Authentication**: `password_hash()` (bcrypt) and `password_verify()`, session ID regeneration on login (`session_regenerate_id(true)`), and HttpOnly/SameSite session cookies.
-- **CSRF Protection**: Cryptographically secure per-session tokens (`random_bytes(32)`) validated via `hash_equals()` on every POST form and AJAX mutation.
-- **XSS Prevention**: Consistent `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')` output escaping via `e()`.
-- **Role-Based Access Control (RBAC)**: `require_login()` and `require_admin()` guards protecting account and `/admin` routes.
+| Layer | Implementation |
+| :--- | :--- |
+| **SQL Injection Prevention** | Native PDO prepared statements (`PDO::ATTR_EMULATE_PREPARES => false`) across all storefront and admin queries. |
+| **Authentication & Sessions** | `password_hash()` / `password_verify()`, `HttpOnly` + `SameSite=Lax` session cookies, session ID regeneration, and seamless guest-bag merge on login. |
+| **CSRF Protection** | Cryptographically secure synchronizer tokens verified via `hash_equals()` on every state-changing `POST` and AJAX endpoint. |
+| **XSS Protection** | Strict output encoding via `e()` (`htmlspecialchars` with `ENT_QUOTES \| ENT_SUBSTITUTE`) throughout all templates. |
+| **Role-Based Access Control** | Dedicated `require_admin()` guard isolating the entire `admin/` Atelier Suite from customer accounts. |
 
 ---
 
-## Database Schema Overview
+## Project Structure
 
-Defined in [`database/schema.sql`](database/schema.sql):
+```text
+php-jewelry-ecommerce/
+├── admin/
+│   ├── includes/
+│   │   ├── admin_header.php    # Atelier sidebar, topbar & Light/Dark theme toggle
+│   │   └── admin_footer.php    # Admin layout footer
+│   ├── index.php               # Executive KPIs, recent orders & low-stock alerts
+│   ├── inventory.php           # Searchable jewelry vault table
+│   ├── item_form.php           # Create/edit jewelry piece with full specifications
+│   ├── orders.php              # Order status management & engraving inspection
+│   └── inquiries.php           # Bespoke consultation request manager
+├── assets/
+│   ├── css/style.css           # Ivory Light & Onyx Dark design system + responsive grid
+│   └── js/app.js               # Theme switcher, AJAX bag/wishlist, toasts & size picker
+├── config/
+│   ├── app.php                 # Currency, insured shipping threshold & jewelry constants
+│   └── database.php            # Strict PDO MySQL connection
+├── database/
+│   └── schema.sql              # Complete 8-table InnoDB schema + 14 seeded luxury pieces
+├── docs/screenshots/           # High-resolution storefront & admin UI screenshots
+├── includes/
+│   ├── auth.php                # Session hardening, login/logout & guest-bag merge
+│   ├── csrf.php                # CSRF token generation & validation
+│   ├── helpers.php             # Currency formatting, flash messages & bag calculators
+│   ├── header.php              # Announcement bar, navbar, search overlay & badges
+│   └── footer.php              # Luxury editorial footer & authenticity strip
+├── index.php                   # Luxury storefront homepage
+├── collections.php             # Faceted catalog with metal/karat/gemstone filters
+├── jewelry.php                 # Jewelry detail configurator (size, engraving, gift box)
+├── wishlist.php / wishlist_action.php
+├── bag.php / bag_action.php
+├── checkout.php / order_confirmation.php
+├── bespoke.php                 # Private custom jewelry consultation form
+├── login.php / register.php / logout.php / account.php
+└── README.md
+```
+
+---
+
+## Database Schema
+
+Full relational schema and realistic seed data are included in [`database/schema.sql`](database/schema.sql):
 
 | Table | Purpose |
 | :--- | :--- |
-| `users` | Client and admin accounts with hashed credentials and shipping profiles |
-| `collections` | Curated jewelry collections with slugs, taglines, and hero imagery |
+| `users` | Customer & admin accounts with bcrypt password hashes and roles |
+| `collections` | Curated jewelry chapters (Bridal, Rings, Necklaces, Earrings, Bracelets) |
 | `jewelry_items` | Fine jewelry catalog with `metal_type`, `karat`, `gemstone`, `weight_grams`, `sku`, `price`, `stock`, `is_featured`, `is_bestseller` |
-| `wishlist` | User-to-jewelry saved favorites (unique constraint per user/item) |
-| `cart_items` | Guest (`session_id`) and client (`user_id`) bag items with size, gift box, and engraving |
-| `orders` | Placed orders with insured shipping details, totals, gift messages, and fulfillment status |
-| `order_items` | Immutable line-item snapshots captured at checkout |
-| `custom_inquiries` | Bespoke jewelry and private atelier appointment requests |
+| `wishlist` | Persistent client favorites |
+| `cart_items` | Shopping bag items storing `selected_size`, `engraving_note`, and `gift_box` preference |
+| `orders` | Client orders with insured delivery details and fulfillment status |
+| `order_items` | Line-item snapshots including size, engraving, and unit price |
+| `custom_inquiries` | Bespoke & bridal atelier consultation requests |
 
 ---
 
 ## Local Setup Guide
 
-1. **Requirements**: PHP 8.0+ (with `pdo_mysql` extension) and MySQL 8.0+ / MariaDB 10.4+.
-2. **Import Database**:
-   ```sql
-   CREATE DATABASE aurelia_jewelry CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
-   Import `database/schema.sql` using phpMyAdmin, MySQL Workbench, or the MySQL CLI:
-   ```bash
-   mysql -u root -p aurelia_jewelry < database/schema.sql
-   ```
-3. **Configure Credentials**:
-   Edit `config/database.php` (or set environment variables `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`) to match your local MySQL server.
-4. **Serve the Application**:
-   Point Apache/Nginx/XAMPP/Laragon document root to the project folder (or run PHP's built-in server locally) and visit `http://localhost/php-jewelry-ecommerce/` (or `http://localhost:8000/`).
+### Prerequisites
+- **PHP 8.1+** with `pdo_mysql` enabled
+- **MySQL 8.0+** or **MariaDB 10.6+**
 
-### Seeded Demo Accounts
-- **Atelier Admin**: `atelier@aureliajewelry.com` / `password`
-- **Client Account**: `claire.vance@example.com` / `password`
+### Installation Steps
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/kinza099/php-jewelry-ecommerce.git
+   cd php-jewelry-ecommerce
+   ```
+
+2. **Import the database schema & sample vault**
+   ```bash
+   mysql -u root -p < database/schema.sql
+   ```
+   *(Or import `database/schema.sql` using phpMyAdmin / MySQL Workbench.)*
+
+3. **Configure database credentials**
+   Update `config/database.php` (or set `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS` environment variables).
+
+4. **Start the local PHP server**
+   ```bash
+   php -S localhost:8000
+   ```
+   Open `http://localhost:8000` in your browser.
+
+---
+
+## Demo Accounts
+
+All seeded demo accounts use the password: **`password`**
+
+| Role | Email | Access Level |
+| :--- | :--- | :--- |
+| **Atelier Admin** | `atelier@aureliajewelry.com` | Full access to storefront & Atelier Admin Suite (`admin/`) |
+| **Client** | `claire.vance@example.com` | Customer account with sample wishlist, order history & inquiries |
+
+---
+
+<div align="center">
+  Crafted with PHP 8+, MySQL, and haute joaillerie attention to detail.
+</div>
