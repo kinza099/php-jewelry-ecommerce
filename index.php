@@ -34,7 +34,7 @@ require_once __DIR__ . '/includes/header.php';
 
 <!-- Editorial Luxury Hero -->
 <section class="hero-section">
-  <div class="hero-backdrop" style="background-image: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1920&q=85');"></div>
+  <div class="hero-backdrop" style="background-image: url('assets/images/hero-jewelry.jpg');"></div>
   <div class="hero-scrim"></div>
   <div class="container hero-content">
     <span class="eyebrow hero-eyebrow">Maison Aurélia · Paris &amp; New York</span>
@@ -106,10 +106,18 @@ require_once __DIR__ . '/includes/header.php';
       </a>
     </div>
 
-    <div class="product-grid">
+    <div class="metal-filter-bar" role="tablist" aria-label="Filter Featured Pieces by Precious Metal">
+      <button type="button" class="metal-filter-pill is-active" data-metal-filter="all" data-filter-target="#featuredProductGrid" role="tab" aria-selected="true">All Metals</button>
+      <button type="button" class="metal-filter-pill" data-metal-filter="18K Yellow Gold" data-filter-target="#featuredProductGrid" role="tab" aria-selected="false">18K Yellow Gold</button>
+      <button type="button" class="metal-filter-pill" data-metal-filter="18K Rose Gold" data-filter-target="#featuredProductGrid" role="tab" aria-selected="false">18K Rose Gold</button>
+      <button type="button" class="metal-filter-pill" data-metal-filter="Platinum" data-filter-target="#featuredProductGrid" role="tab" aria-selected="false">950 Platinum</button>
+      <button type="button" class="metal-filter-pill" data-metal-filter="Sterling Silver" data-filter-target="#featuredProductGrid" role="tab" aria-selected="false">Sterling Silver</button>
+    </div>
+
+    <div class="product-grid" id="featuredProductGrid">
       <?php foreach ($featuredPieces as $piece): ?>
         <?php $inWish = in_array((int) $piece['id'], $wishIds, true); ?>
-        <article class="product-card">
+        <article class="product-card" data-metal="<?= e($piece['metal_type']) ?>">
           <div class="product-media">
             <a href="jewelry.php?slug=<?= e($piece['slug']) ?>" class="product-image-link">
               <img src="<?= e($piece['image_url']) ?>" alt="<?= e($piece['name']) ?>" loading="lazy">
@@ -131,6 +139,48 @@ require_once __DIR__ . '/includes/header.php';
               title="<?= $inWish ? 'Saved in Wishlist' : 'Save to Wishlist' ?>">
               <span class="material-symbols-outlined">favorite</span>
             </button>
+
+            <div class="product-quick-bar" aria-label="Quick Actions">
+              <button
+                type="button"
+                class="quick-bar-btn"
+                data-quick-view
+                data-id="<?= (int) $piece['id'] ?>"
+                data-name="<?= e($piece['name']) ?>"
+                data-slug="<?= e($piece['slug']) ?>"
+                data-sku="<?= e($piece['sku']) ?>"
+                data-collection="<?= e($piece['collection_name']) ?>"
+                data-metal="<?= e($piece['metal_type']) ?>"
+                data-karat="<?= e($piece['karat']) ?>"
+                data-gemstone="<?= e($piece['gemstone']) ?>"
+                data-carat="<?= e($piece['carat_weight'] ?? '—') ?>"
+                data-price="<?= e(format_price($piece['price'])) ?>"
+                data-image="<?= e($piece['image_url']) ?>"
+                data-description="<?= e($piece['short_description']) ?>"
+                title="Quick View">
+                <span class="material-symbols-outlined">visibility</span>
+                <span>Quick View</span>
+              </button>
+              <button
+                type="button"
+                class="quick-bar-icon-btn <?= $inWish ? 'is-saved' : '' ?>"
+                data-wishlist-toggle
+                data-jewelry-id="<?= (int) $piece['id'] ?>"
+                aria-label="Toggle Wishlist"
+                title="Wishlist">
+                <span class="material-symbols-outlined">favorite</span>
+              </button>
+              <button
+                type="button"
+                class="quick-bar-icon-btn quick-bar-bag"
+                data-quick-add
+                data-jewelry-id="<?= (int) $piece['id'] ?>"
+                data-name="<?= e($piece['name']) ?>"
+                aria-label="Add to Shopping Bag"
+                title="Add to Bag">
+                <span class="material-symbols-outlined">shopping_bag</span>
+              </button>
+            </div>
           </div>
 
           <div class="product-info">
@@ -158,7 +208,7 @@ require_once __DIR__ . '/includes/header.php';
   <div class="container">
     <div class="editorial-split">
       <div class="editorial-media">
-        <img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1100&q=85" alt="Aurélia Fine Jewelry Craftsmanship" loading="lazy">
+        <img src="assets/images/craftsmanship.jpg" alt="Aurélia Fine Jewelry Craftsmanship" loading="lazy">
         <div class="editorial-caption">
           <span class="material-symbols-outlined">workspace_premium</span>
           <span>Master Goldsmith Hallmarked · Est. 1998</span>

@@ -226,6 +226,14 @@ require_once __DIR__ . '/includes/header.php';
         </form>
       </div>
 
+      <div class="metal-filter-bar metal-filter-bar-compact" role="tablist" aria-label="Quick Metal Filter">
+        <button type="button" class="metal-filter-pill is-active" data-metal-filter="all" data-filter-target="#catalogProductGrid" role="tab" aria-selected="true">All Metals</button>
+        <button type="button" class="metal-filter-pill" data-metal-filter="18K Yellow Gold" data-filter-target="#catalogProductGrid" role="tab" aria-selected="false">18K Yellow Gold</button>
+        <button type="button" class="metal-filter-pill" data-metal-filter="18K Rose Gold" data-filter-target="#catalogProductGrid" role="tab" aria-selected="false">18K Rose Gold</button>
+        <button type="button" class="metal-filter-pill" data-metal-filter="Platinum" data-filter-target="#catalogProductGrid" role="tab" aria-selected="false">950 Platinum</button>
+        <button type="button" class="metal-filter-pill" data-metal-filter="Sterling Silver" data-filter-target="#catalogProductGrid" role="tab" aria-selected="false">Sterling Silver</button>
+      </div>
+
       <?php if (empty($pieces)): ?>
         <div class="empty-state-box">
           <span class="material-symbols-outlined empty-icon">diamond</span>
@@ -237,10 +245,10 @@ require_once __DIR__ . '/includes/header.php';
           </div>
         </div>
       <?php else: ?>
-        <div class="product-grid product-grid-3">
+        <div class="product-grid product-grid-3" id="catalogProductGrid">
           <?php foreach ($pieces as $piece): ?>
             <?php $inWish = in_array((int) $piece['id'], $wishIds, true); ?>
-            <article class="product-card">
+            <article class="product-card" data-metal="<?= e($piece['metal_type']) ?>">
               <div class="product-media">
                 <a href="jewelry.php?slug=<?= e($piece['slug']) ?>" class="product-image-link">
                   <img src="<?= e($piece['image_url']) ?>" alt="<?= e($piece['name']) ?>" loading="lazy">
@@ -261,6 +269,47 @@ require_once __DIR__ . '/includes/header.php';
                   aria-label="<?= $inWish ? 'Remove from wishlist' : 'Save to wishlist' ?>">
                   <span class="material-symbols-outlined">favorite</span>
                 </button>
+                <div class="product-quick-bar" aria-label="Quick Actions">
+                  <button
+                    type="button"
+                    class="quick-bar-btn"
+                    data-quick-view
+                    data-id="<?= (int) $piece['id'] ?>"
+                    data-name="<?= e($piece['name']) ?>"
+                    data-slug="<?= e($piece['slug']) ?>"
+                    data-sku="<?= e($piece['sku']) ?>"
+                    data-collection="<?= e($piece['collection_name']) ?>"
+                    data-metal="<?= e($piece['metal_type']) ?>"
+                    data-karat="<?= e($piece['karat']) ?>"
+                    data-gemstone="<?= e($piece['gemstone']) ?>"
+                    data-carat="<?= e($piece['carat_weight'] ?? '—') ?>"
+                    data-price="<?= e(format_price($piece['price'])) ?>"
+                    data-image="<?= e($piece['image_url']) ?>"
+                    data-description="<?= e($piece['short_description']) ?>"
+                    title="Quick View">
+                    <span class="material-symbols-outlined">visibility</span>
+                    <span>Quick View</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="quick-bar-icon-btn <?= $inWish ? 'is-saved' : '' ?>"
+                    data-wishlist-toggle
+                    data-jewelry-id="<?= (int) $piece['id'] ?>"
+                    aria-label="Toggle Wishlist"
+                    title="Wishlist">
+                    <span class="material-symbols-outlined">favorite</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="quick-bar-icon-btn quick-bar-bag"
+                    data-quick-add
+                    data-jewelry-id="<?= (int) $piece['id'] ?>"
+                    data-name="<?= e($piece['name']) ?>"
+                    aria-label="Add to Shopping Bag"
+                    title="Add to Bag">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                  </button>
+                </div>
               </div>
               <div class="product-info">
                 <div class="product-meta-row">

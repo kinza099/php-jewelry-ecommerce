@@ -232,11 +232,11 @@ INSERT INTO `users` (`full_name`, `email`, `password_hash`, `phone`, `address`, 
 
 -- Curated Collections
 INSERT INTO `collections` (`name`, `slug`, `tagline`, `description`, `image_url`, `display_order`) VALUES
-('Bridal & Engagement', 'bridal-engagement', 'Eternal Vows in GIA-Certified Brilliance', 'Architectural solitaires, pavé halos, and heirloom wedding bands crafted to celebrate a lifetime.', 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1200&q=85', 1),
-('Rings', 'rings', 'Sculptural Gold & Rare Colored Stones', 'Statement cocktail rings and refined stacking bands hand-finished in our Paris and New York ateliers.', 'https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=1200&q=85', 2),
-('Necklaces', 'necklaces', 'Luminous Pendants & Rivière Strands', 'Fluid chains, Akoya pearl drops, and diamond-set lockets designed to rest effortlessly along the collarbone.', 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1200&q=85', 3),
-('Earrings', 'earrings', 'Light-Catching Silhouettes', 'From everyday diamond studs to articulated emerald chandeliers engineered for weightless movement.', 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1200&q=85', 4),
-('Bracelets', 'bracelets', 'Articulated Tennis Lines & Hinged Cuffs', 'Precision-linked bracelets and sculptural bangles that pair seamlessly from morning to gala.', 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1200&q=85', 5);
+('Bridal & Engagement', 'bridal-engagement', 'Eternal Vows in GIA-Certified Brilliance', 'Architectural solitaires, pavé halos, and heirloom wedding bands crafted to celebrate a lifetime.', 'assets/images/ring-diamond.jpg', 1),
+('Rings', 'rings', 'Sculptural Gold & Rare Colored Stones', 'Statement cocktail rings and refined stacking bands hand-finished in our Paris and New York ateliers.', 'assets/images/ring-emerald.jpg', 2),
+('Necklaces', 'necklaces', 'Luminous Pendants & Rivière Strands', 'Fluid chains, Akoya pearl drops, and diamond-set lockets designed to rest effortlessly along the collarbone.', 'assets/images/necklace-gold.jpg', 3),
+('Earrings', 'earrings', 'Light-Catching Silhouettes', 'From everyday diamond studs to articulated emerald chandeliers engineered for weightless movement.', 'assets/images/earrings-luxury.jpg', 4),
+('Bracelets', 'bracelets', 'Articulated Tennis Lines & Hinged Cuffs', 'Precision-linked bracelets and sculptural bangles that pair seamlessly from morning to gala.', 'assets/images/bracelet-gold.jpg', 5);
 
 -- 12 Luxury Fine Jewelry Pieces
 INSERT INTO `jewelry_items` (
@@ -250,7 +250,7 @@ INSERT INTO `jewelry_items` (
   'GIA-certified 2.10ct oval brilliant diamond suspended in a whisper-thin platinum cathedral gallery.',
   'Hand-forged in 950 platinum, the Solstice Oval Solitaire showcases an ethically sourced F-color, VVS1 oval brilliant diamond. A concealed micro-pavé halo rests beneath the crown, catching light from every angle while maintaining a classic, unadorned silhouette from above.',
   'Clean gently with warm water, mild pH-neutral soap, and a soft-bristle brush. Complimentary annual prong inspection and ultrasonic spa cleaning are included at any Aurélia boutique.',
-  'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=1000&q=85', 1, 1
+  'assets/images/ring-diamond.jpg', 1, 1
 ),
 (
   1, 'Étoile Pavé Eternity Band', 'etoile-pave-eternity-band', 'AUR-BR-002', 'Bridal & Engagement',
@@ -258,7 +258,7 @@ INSERT INTO `jewelry_items` (
   'Full-circle French-cut pavé diamonds set in warm 18K rose gold for effortless bridal stacking.',
   'Thirty-four matched round brilliant diamonds encircle the finger in an unbroken ribbon of light. Sculpted with a comfort-fit interior in 18K rose gold, the Étoile Eternity Band pairs harmoniously with solitaire engagement rings or stands alone as a refined milestone band.',
   'Avoid ultrasonic cleaners if stacked with softer gemstones. Store separately in its suede-lined Aurélia presentation box.',
-  'https://images.unsplash.com/photo-1588444837495-c6cfeb53f32d?auto=format&fit=crop&w=1000&q=85', 1, 0
+  'assets/images/ring-diamond.jpg', 1, 0
 ),
 (
   2, 'Jardin Emerald Signet Ring', 'jardin-emerald-signet-ring', 'AUR-RG-003', 'Rings',
@@ -266,7 +266,7 @@ INSERT INTO `jewelry_items` (
   'Colombian emerald step-cut centerpiece bezel-set in satin-brushed 18K yellow gold.',
   'Inspired by Parisian botanical ironwork, the Jardin Signet frames a vivid Muzo Colombian emerald in a softly tapered 18K yellow gold bezel. Hand-brushed satin shoulders contrast against mirror-polished inner edges for tactile warmth.',
   'Emeralds are naturally oiled; never use ultrasonic or steam cleaners. Wipe with a soft, slightly damp microfiber cloth after wear.',
-  'https://images.unsplash.com/photo-1603561596112-0a132b757442?auto=format&fit=crop&w=1000&q=85', 1, 1
+  'assets/images/ring-emerald.jpg', 1, 1
 ),
 (
   2, 'Céleste Ceylon Sapphire Ring', 'celeste-ceylon-sapphire-ring', 'AUR-RG-004', 'Rings',
@@ -274,7 +274,7 @@ INSERT INTO `jewelry_items` (
   'Velvety royal-blue Ceylon sapphire flanked by tapered baguette diamonds in 950 platinum.',
   'A quintessential three-stone composition honoring Art Deco symmetry. The unheated 2.40ct cushion-cut Sri Lankan sapphire is balanced by two custom-calibrated baguette diamonds set low to the hand in hand-engraved platinum.',
   'Clean with lukewarm water and mild soap. Avoid harsh household chemicals and extreme thermal shocks.',
-  'https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?auto=format&fit=crop&w=1000&q=85', 0, 1
+  'assets/images/ring-diamond.jpg', 0, 1
 ),
 (
   3, 'Lumière Diamond Rivière Necklace', 'lumiere-diamond-riviere-necklace', 'AUR-NK-005', 'Necklaces',
@@ -282,7 +282,7 @@ INSERT INTO `jewelry_items` (
   'Graduated round brilliant diamonds articulated in fluid 950 platinum links.',
   'Each of the eighty-two individually matched diamonds in the Lumière Rivière is hand-set into an ultra-low-profile articulated basket so the strand drapes like liquid light without flipping. Finished with a double-safety concealed box clasp.',
   'Lay flat in its bespoke velvet collar case. Bring to our atelier yearly for clasp tension and link inspection.',
-  'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=1000&q=85', 1, 1
+  'assets/images/necklace-gold.jpg', 1, 1
 ),
 (
   3, 'Aurore South Sea Pearl Pendant', 'aurore-south-sea-pearl-pendant', 'AUR-NK-006', 'Necklaces',
@@ -290,7 +290,7 @@ INSERT INTO `jewelry_items` (
   'Lustrous 12mm Australian South Sea pearl suspended beneath a diamond-kissed gold bail.',
   'Selected for its satiny champagne overtone and flawless nacre, this natural South Sea pearl hangs gracefully from an adjustable 18K yellow gold cable chain accented with three marquise-cut diamonds.',
   'Pearls should be the last thing you put on and the first thing you take off. Wipe gently with a damp chamois cloth away from perfumes and hairspray.',
-  'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=1000&q=85', 1, 0
+  'assets/images/necklace-gold.jpg', 1, 0
 ),
 (
   3, 'Vespera Ruby Medallion Necklace', 'vespera-ruby-medallion-necklace', 'AUR-NK-007', 'Necklaces',
@@ -298,7 +298,7 @@ INSERT INTO `jewelry_items` (
   'Hand-fluted 18K rose gold talisman centered with a pigeon-blood Burmese ruby.',
   'Radial guilloché engraving catches warm candlelight across the face of the Vespera Medallion, drawing the eye to a star-set 0.95ct ruby at its heart. Suspended from a finely faceted 20-inch rose gold chain.',
   'Polish lightly with an untreated gold polishing cloth and store in an individual soft pouch.',
-  'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1000&q=85', 0, 0
+  'assets/images/hero-jewelry.jpg', 0, 0
 ),
 (
   4, 'Nocturne Emerald Drop Earrings', 'nocturne-emerald-drop-earrings', 'AUR-ER-008', 'Earrings',
@@ -306,7 +306,7 @@ INSERT INTO `jewelry_items` (
   'Articulated pear-shaped emeralds suspended from diamond-paved 18K gold linear bars.',
   'Designed for graceful movement, the Nocturne Drops pair vivid pear-cut emeralds with delicate knife-edge diamond bars that elongate the neckline. Equipped with custom comfort-lock posts for secure evening wear.',
   'Avoid immersion in ultrasonic baths. Wipe gently with a dry lint-free cloth after wearing.',
-  'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=1000&q=85', 1, 1
+  'assets/images/earrings-luxury.jpg', 1, 1
 ),
 (
   4, 'Soleil Diamond Huggie Hoops', 'soleil-diamond-huggie-hoops', 'AUR-ER-009', 'Earrings',
@@ -314,7 +314,7 @@ INSERT INTO `jewelry_items` (
   'Everyday inside-out diamond huggie hoops crafted in luminous 18K rose gold.',
   'Engineered with a seamless click-hinge closure, the Soleil Huggies feature micro-pavé diamonds along both the front arc and inner curve so brilliance remains uninterrupted from every angle.',
   'Clean occasionally with warm soapy water and a soft brush to restore diamond fire.',
-  'https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=1000&q=85', 0, 1
+  'assets/images/earrings-luxury.jpg', 0, 1
 ),
 (
   4, 'Perle Baroque Atelier Drops', 'perle-baroque-atelier-drops', 'AUR-ER-010', 'Earrings',
@@ -322,7 +322,7 @@ INSERT INTO `jewelry_items` (
   'Organic freshwater baroque pearls paired with hand-hammered 925 sterling silver.',
   'Celebrating nature’s unrepeatable artistry, each pair of baroque pearls is hand-matched for iridescent sheen and suspended from sculptural rhodium-finished sterling silver hoops.',
   'Keep dry and away from cosmetics. Buff silver gently with an anti-tarnish cloth, avoiding direct abrasion on pearl surfaces.',
-  'https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?auto=format&fit=crop&w=1000&q=85', 0, 0
+  'assets/images/earrings-luxury.jpg', 0, 0
 ),
 (
   5, 'Riviera Diamond Tennis Bracelet', 'riviera-diamond-tennis-bracelet', 'AUR-BC-011', 'Bracelets',
@@ -330,7 +330,7 @@ INSERT INTO `jewelry_items` (
   'Classic four-prong 4.50ctw diamond tennis line in rich 18K yellow gold.',
   'A timeless pillar of any fine jewelry wardrobe, the Riviera Tennis Bracelet unites fifty-six G-color VS1 diamonds in low-profile 18K yellow gold baskets for silky articulation around the wrist.',
   'Inspect the double figure-eight safety clasp before wear and clean gently with mild soap and lukewarm water.',
-  'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=1000&q=85', 1, 1
+  'assets/images/bracelet-gold.jpg', 1, 1
 ),
 (
   5, 'Sovereign Hinged Sculptural Cuff', 'sovereign-hinged-sculptural-cuff', 'AUR-BC-012', 'Bracelets',
@@ -338,7 +338,7 @@ INSERT INTO `jewelry_items` (
   'Architectural 18K gold oval cuff accented with flush-set blue sapphires.',
   'Hand-formed in solid 18K yellow gold with an ergonomic oval contour, the Sovereign Cuff features an invisible spring hinge and five flush-set Ceylon sapphires that glint subtly along the wrist.',
   'Store individually in its suede pouch to preserve the mirror-polished gold finish.',
-  'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=1000&q=85', 1, 0
+  'assets/images/bracelet-gold.jpg', 1, 0
 ),
 (
   2, 'Imperial Ruby Pavé Cocktail Ring', 'imperial-ruby-pave-cocktail-ring', 'AUR-RG-013', 'Rings',
@@ -346,7 +346,7 @@ INSERT INTO `jewelry_items` (
   'Oval-cut Mozambique ruby encircled by a delicate halo of brilliant-cut diamonds.',
   'Rich crimson meets luminous warmth in the Imperial Cocktail Ring. An unheated 1.90ct ruby sits elevated in an airy 18K rose gold gallery lined with 0.60ct of micro-pavé diamonds.',
   'Clean gently with warm water and mild dish soap. Complimentary annual prong check included.',
-  'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1000&q=85', 0, 0
+  'assets/images/ring-emerald.jpg', 0, 0
 ),
 (
   5, 'atelier Silver Link Chain Bracelet', 'atelier-silver-link-chain-bracelet', 'AUR-BC-014', 'Bracelets',
@@ -354,7 +354,7 @@ INSERT INTO `jewelry_items` (
   'Hand-soldered heavy 925 sterling silver oval links with a single pavé diamond toggle.',
   'Modern understated luxury in substantial hallmarked 925 sterling silver. A diamond-encrusted central link elevates this everyday heirloom bracelet with a whisper of brilliance.',
   'Buff periodically with a silver polishing cloth and store in an airtight anti-tarnish pouch.',
-  'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1000&q=85', 0, 0
+  'assets/images/craftsmanship.jpg', 0, 0
 );
 
 -- Seed Wishlist for Demo Client

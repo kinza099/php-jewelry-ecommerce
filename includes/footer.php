@@ -102,6 +102,52 @@ declare(strict_types=1);
     </div>
   </footer>
 
+  <!-- Quick-View Luxury Modal -->
+  <div class="quick-view-overlay" id="quickViewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="quick-view-modal">
+      <button type="button" class="quick-view-close icon-btn" id="quickViewClose" aria-label="Close Quick View">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+      <div class="quick-view-grid">
+        <div class="quick-view-media">
+          <img src="" alt="" id="qvImage">
+          <div class="product-badges">
+            <span class="metal-badge" id="qvKaratBadge">18K</span>
+            <span class="metal-badge badge-gold" id="qvGemBadge">Diamond</span>
+          </div>
+        </div>
+        <div class="quick-view-body">
+          <span class="eyebrow" id="qvMeta">Collection · SKU</span>
+          <h2 class="quick-view-title" id="qvTitle">Creation Name</h2>
+          <div class="quick-view-price" id="qvPrice">$0.00</div>
+          <p class="quick-view-desc" id="qvDesc"></p>
+
+          <dl class="quick-view-specs">
+            <div><dt>Precious Metal</dt><dd id="qvMetal">—</dd></div>
+            <div><dt>Purity / Hallmarks</dt><dd id="qvKarat">—</dd></div>
+            <div><dt>Primary Gemstone</dt><dd id="qvGemstone">—</dd></div>
+            <div><dt>Carat / Dimension</dt><dd id="qvCarat">—</dd></div>
+          </dl>
+
+          <div class="quick-view-actions">
+            <button type="button" class="btn btn-primary btn-lg flex-1" id="qvAddToBagBtn" data-jewelry-id="">
+              <span class="material-symbols-outlined">shopping_bag</span>
+              <span>Add to Shopping Bag</span>
+            </button>
+            <a href="collections.php" class="btn btn-outline btn-lg" id="qvDetailLink">
+              <span>Full Dossier</span>
+              <span class="material-symbols-outlined">north_east</span>
+            </a>
+          </div>
+          <p class="quick-view-assurance">
+            <span class="material-symbols-outlined">verified</span>
+            <span>Includes GIA / Hallmarked Certificate &amp; Insured Armored Courier</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Stack -->
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
